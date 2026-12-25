@@ -134,11 +134,13 @@ All write tools that affect multiple leads, approve sends/comments, or spend cre
 - `weekly_pipeline`: Weekly pipeline and post performance review
 - `content_brief`: Plan next week's LinkedIn posts from buyer signals
 
-## Safety & Privacy
+## Safety, Data Sources, Legal Basis & Opt-Outs
 
-- OAuth 2.1 with PKCE (`S256`), short-lived access tokens (1 hour), rotating refresh tokens (30 days), and one-click revocation in Embers Settings.
-- Every tool call is logged for 90 days in **Settings -> Connected apps**.
-- No tool deletes data, starts a campaign, or sends/comments without your explicit confirmation.
-- Privacy Policy: [useembers.com/privacy](https://useembers.com/privacy/)
-- Terms of Service: [useembers.com/terms](https://useembers.com/terms/)
-- Support: `viraj@useembers.com` or [useembers.com/contact](https://useembers.com/contact/)
+- **Authentication & Audit:** OAuth 2.1 with PKCE (`S256`), short-lived access tokens (1 hour), rotating refresh tokens (30 days), and one-click revocation in Embers Settings. Every tool call is logged for 90 days in **Settings -> Connected apps**.
+- **Public Activity Only (No Covert Recording):** Embers does not record private conversations, calls, screens, or non-public behavior. It only reads publicly visible professional posts and public engagement that authors and commenters intentionally published publicly.
+- **Data Sources & Legal Basis:** Lead profiles and engagement context come from publicly available professional activity; optional B2B contact details (email and phone) come from third-party B2B contact enrichment providers and are only fetched when explicitly confirmed via `reveal_contact`. Data is processed on behalf of the workspace owner under legitimate interest for B2B sales and professional networking (GDPR Art. 6(1)(f)).
+- **How Listed People Opt Out or Request Removal:** Any individual listed in Embers can opt out or request removal at any time by emailing `viraj@useembers.com` or submitting a request at [useembers.com/contact](https://useembers.com/contact/). Confirmed requests are removed and added to the suppression list.
+- **Outreach Opt-Outs & Human Approval:** No tool deletes data, starts a campaign, or sends messages/comments without explicit user approval. When a recipient replies "not interested", asks to stop, or opts out (or when a user marks `not_interested` or `block_company` via MCP), all scheduled follow-ups stop immediately and future outreach to that person or company is suppressed.
+- **Privacy Policy:** [useembers.com/privacy](https://useembers.com/privacy/) (see Section 3: AI Assistant Connections)
+- **Terms of Service:** [useembers.com/terms](https://useembers.com/terms/)
+- **Support:** `viraj@useembers.com` or [useembers.com/contact](https://useembers.com/contact/)
