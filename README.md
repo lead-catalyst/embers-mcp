@@ -1,5 +1,7 @@
 # Embers MCP Server
 
+[![Embers MCP connector](https://glama.ai/mcp/connectors/com.useembers/embers/badges/score.svg)](https://glama.ai/mcp/connectors/com.useembers/embers)
+
 Official remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) manifests, plugin configs, and client setup guides for **[Embers](https://useembers.com/agents/)** (`com.useembers/embers`).
 
 Embers watches LinkedIn engagement (your posts, your comments, watched profiles, and tracked keywords), scores every engager against your ideal customer profile (ICP), and keeps a ranked queue of warm leads. Connect any MCP-compatible AI assistant to work your queue, research buyers, draft openers, plan content, and review Outreach and Commenting Agents in plain English.
