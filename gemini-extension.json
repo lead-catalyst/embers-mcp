@@ -1,0 +1,10 @@
+{
+  "name": "embers",
+  "version": "1.1.0",
+  "description": "Work LinkedIn leads, openers, ICP, Content Strategy, Outreach and Commenting Agents from AI.",
+  "mcpServers": {
+    "embers": {
+      "httpUrl": "https://mcp.useembers.com/mcp"
+    }
+  }
+}

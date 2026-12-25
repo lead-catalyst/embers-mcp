@@ -1,0 +1,14 @@
+{
+  "name": "embers",
+  "displayName": "Embers",
+  "version": "1.1.0",
+  "description": "Work LinkedIn leads, openers, ICP, Content Strategy, Outreach and Commenting Agents from AI.",
+  "author": "Lead Catalyst Tech LLP",
+  "homepage": "https://useembers.com/agents/",
+  "license": "MIT",
+  "mcpServers": {
+    "embers": {
+      "url": "https://mcp.useembers.com/mcp"
+    }
+  }
+}
