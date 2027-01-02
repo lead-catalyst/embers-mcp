@@ -43,9 +43,9 @@ claude mcp add --transport http embers https://mcp.useembers.com/mcp
 
 ### ChatGPT
 
-1. Open **Settings -> Apps & Connectors -> Create**.
-2. Paste `https://mcp.useembers.com/mcp` and choose **OAuth**.
-3. Sign in to your Embers account to authorize scopes.
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins) on the web (on Business, Enterprise, or Education, a workspace admin may need to allow custom MCP plugins first).
+2. Choose **+** -> **Add custom MCP server**, paste `https://mcp.useembers.com/mcp`, and choose **OAuth** (leave custom OAuth client fields blank).
+3. Approve Embers in your browser, then pick Embers with `@` or from your plugins in a chat. *(On older workspace layouts, look for Developer mode or Connectors under Settings.)*
 
 ### VS Code (GitHub Copilot)
 
@@ -62,9 +62,37 @@ Add to `.vscode/mcp.json`:
 }
 ```
 
+### Antigravity
+
+```bash
+agy mcp add embers https://mcp.useembers.com/mcp
+```
+
+Or add to `~/.gemini/config/mcp_config.json` (or **Plugins -> Installed -> MCP Servers -> Add MCP Server -> + Custom** with OAuth set to **Automatic**):
+
+```json
+{
+  "mcpServers": {
+    "embers": {
+      "serverUrl": "https://mcp.useembers.com/mcp"
+    }
+  }
+}
+```
+
+### Gemini (Web & Mobile App)
+
+1. Open [gemini.google.com](https://gemini.google.com) in a browser with **Gemini History** turned on (personal Google Accounts, 18+; Gemini Enterprise workspaces configure custom MCP data stores in Google Cloud).
+2. Open **Settings -> Connected Apps** (or **Customize -> Connectors**), choose **Add custom app**, and paste `https://mcp.useembers.com/mcp`. Leave optional OAuth Client ID and Client Secret fields blank.
+3. Choose **Next**, confirm the third-party app prompt, and approve Embers in your browser. Once linked on the web, Embers syncs automatically to the **Gemini mobile app**.
+
 ### Gemini CLI
 
-Add to `~/.gemini/settings.json` (or install this repo as a Gemini CLI extension):
+```bash
+gemini mcp add --transport http --scope user embers https://mcp.useembers.com/mcp
+```
+
+Or add to `~/.gemini/settings.json` (or install this repo as a Gemini CLI extension):
 
 ```json
 {
@@ -76,7 +104,9 @@ Add to `~/.gemini/settings.json` (or install this repo as a Gemini CLI extension
 }
 ```
 
-## Available Tools (41)
+Using **Codex**, **Lovable**, **Replit**, **Warp**, **Zed**, **OpenCode**, **Hermes**, **Grok**, **Perplexity**, **OpenClaw**, or **Windsurf**? See all 19 step-by-step client guides at [useembers.com/agents](https://useembers.com/agents/).
+
+## Available Tools (42)
 
 All write tools that affect multiple leads, approve sends/comments, or spend credits are **confirm-gated**: calling them without `confirm: true` returns a dry-run preview first.
 
@@ -93,7 +123,7 @@ All write tools that affect multiple leads, approve sends/comments, or spend cre
 - `write_opener`: Draft a personalized LinkedIn opener grounded in the lead's engagement
 - `icp_feedback`: Record thumbs-up / thumbs-down fit feedback on a lead
 - `update_lead_status`: Mark contacted, replied, call booked, closed, not interested, notes, and follow-up date
-- `push_leads`: Send leads to Slack, HubSpot, Salesforce, Pipedrive, Attio, Notion, Google Sheets, HeyReach, Instantly, Smartlead, or Emelia (confirm-gated)
+- `push_leads`: Send leads to Slack, HubSpot, Salesforce, Pipedrive, Attio, Notion, Google Sheets, active signed webhooks, HeyReach, Instantly, Smartlead, or Emelia (confirm-gated)
 - `block_company`: Add a company to your workspace blocklist (confirm-gated)
 
 ### Content Strategy, ICP & Signal Sources
@@ -111,19 +141,20 @@ All write tools that affect multiple leads, approve sends/comments, or spend cre
 - `list_campaigns`: List Outreach campaigns and statuses
 - `campaign_results`: Acceptance, reply, and booking performance by campaign
 - `campaign_queue`: Inspect leads queued in an Outreach campaign
-- `list_pending_approvals`: Review connection notes and messages waiting for approval
-- `list_inbox_threads`: Search and read LinkedIn Outreach inbox threads
+- `list_pending_approvals`: Review connection notes, messages, and emails waiting for approval
+- `list_inbox_threads`: Search and read Outreach inbox threads
 - `create_campaign`: Create a draft Outreach campaign
 - `pause_campaign`: Pause a running Outreach campaign (confirm-gated)
 - `enroll_leads_in_campaign`: Add leads to an Outreach campaign (confirm-gated)
-- `approve_outreach_draft`: Approve one waiting note or message after explicit confirmation (confirm-gated, `outreach:approve`)
-- `draft_inbox_reply`: Save a reply draft in the Outreach Inbox (confirm-gated)
+- `approve_outreach_draft`: Approve one waiting note, message, or email after explicit confirmation (confirm-gated, `outreach:approve`, plus `outreach:email` for emails)
+- `draft_inbox_reply`: Save a reply draft in the Outreach Inbox (confirm-gated when overwriting another author's draft)
+- `mark_inbox_thread_done`: Clear an Outreach Inbox thread from Needs you without marking the lead Not interested (pass `done: false` to reopen; sends nothing)
 
 ### Commenting Agent
 - `list_comment_queue`: Inspect posts and comment drafts waiting for review
 - `comment_performance`: Measure reactions, replies, and leads earned from comments
-- `update_comment_settings`: Update Commenting Agent settings and posting mode (confirm-gated)
-- `update_comment_team`: Update target people and topics for the Commenting Agent
+- `update_comment_settings`: Update Commenting Agent settings and posting mode (confirm-gated when triggering searches or raising risk settings)
+- `update_comment_team`: Configure how your LinkedIn accounts share posts (`one` vs `each`, `first` vs `turns`; owner or admin only)
 - `draft_comment`: Generate or redraft comments on a target post (confirm-gated)
 - `skip_comment`: Skip a queued post
 - `undo_comment`: Undo a recent comment action
